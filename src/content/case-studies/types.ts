@@ -84,8 +84,6 @@ export type CaseStudy = {
   hero: { kicker: string; title: string; sub: string; shots: Shot[]; layout?: "phone" | "web" };
   /** Shipped client work rather than a self-initiated concept. */
   client?: boolean;
-  /** Client work whose AI layer is a concept on top of the shipped flows (labelled as such). */
-  aiConcept?: boolean;
   /** Screens for the clickable live preview (shown only when set). */
   preview?: { device?: "phone" | "web"; shots: Shot[] };
   meta: { label: string; value: string[] }[];

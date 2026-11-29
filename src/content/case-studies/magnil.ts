@@ -18,15 +18,13 @@ export const magnil: CaseStudy = {
     { label: "My role", value: ["UI/UX designer", "User research", "Design system"] },
     { label: "Platform", value: ["Android", "3 roles"] },
     { label: "Timeline", value: ["12 weeks", "35+ screens"] },
-    { label: "Outcome", value: ["+30% operational efficiency"] },
   ],
   blocks: [
     {
       kind: "metrics",
-      title: "What changed",
-      intro: "Efficiency was measured by the client after rollout; the rest is the scope of the work.",
+      title: "The scope",
+      intro: "What the work covered, from first interview to handoff.",
       items: [
-        { tone: "up", label: "Operational efficiency", value: "+30%" },
         { tone: "up", label: "Roles served by one app (employee, supervisor, manager)", value: "3" },
         { tone: "up", label: "Screens designed and handed off", value: "35+" },
         { tone: "down", label: "Weeks from first interview to handoff", value: "12" },

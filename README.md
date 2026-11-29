@@ -29,10 +29,12 @@ Node 20.9+ (22 recommended, see `.nvmrc`).
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run images` | Content-hashes `media/images/**` into `public/images/` and regenerates `src/content/images.generated.ts` |
+| `python3 scripts/build-resume.py` | Rebuilds both one-page résumé PDFs (International, India) in `public/resume/` from the content at the top of the script. Needs `pip install reportlab`; fails if a résumé spills onto a second page. |
 
 ## Content
 
 - Copy lives in `src/content/*` (English) and `src/i18n/dictionaries/{ta,hi}.ts` (translations, type-checked against English).
+- Site address: `src/lib/site.ts` (metadata, sitemap, robots, link-preview image).
 - Images: drop files into `media/images/` using the names referenced in `src/content/*` (e.g. `projects/magnil.webp`), then `npm run images`. Never put images in `public/images/` — it's generated.
 
 ## Deploy on Netlify

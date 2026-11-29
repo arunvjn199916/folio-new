@@ -168,7 +168,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         c.id === "question" ? (
           <div key={c.id} id={c.id} className="mt-28 scroll-mt-24 sm:mt-36">
             {c.blocks.map((b, k) => (
-              <BlockView key={k} block={b} brand={study.brand} labels={t.blocks} />
+              <BlockView key={k} block={b} labels={t.blocks} />
             ))}
           </div>
         ) : (
@@ -182,7 +182,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
             </div>
             <div className="mt-16 space-y-24 sm:space-y-32">
               {c.blocks.map((b, k) => (
-                <BlockView key={k} block={b} brand={study.brand} labels={t.blocks} variant={c.id === "problem" && b === firstProblem ? "questions" : undefined} />
+                <BlockView key={k} block={b} labels={t.blocks} variant={c.id === "problem" && b === firstProblem ? "questions" : undefined} />
               ))}
             </div>
           </section>

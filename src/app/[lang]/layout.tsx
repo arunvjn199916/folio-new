@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Manrope, Instrument_Serif, Caveat, DM_Mono, Noto_Sans_Tamil, Noto_Sans_Devanagari, Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Geist, Manrope, Instrument_Serif, Caveat, DM_Mono, Noto_Sans_Tamil, Noto_Sans_Devanagari } from "next/font/google";
+import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/global/SmoothScroll";
 import { Nav } from "@/components/global/Nav";
 import { PageProgress } from "@/components/global/PageProgress";
@@ -14,6 +15,7 @@ import { getDictionary, getLocale } from "@/i18n/server";
 import { locales, localeMeta } from "@/i18n/config";
 import { headScript } from "@/lib/preferences/headScript";
 import { InlineScript } from "@/components/global/InlineScript";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 import "../a11y.css";
 
@@ -28,7 +30,15 @@ const dmMono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight:
 const notoTamil = Noto_Sans_Tamil({ variable: "--font-noto-tamil", subsets: ["tamil"], weight: ["400", "600", "700"] });
 const notoDeva = Noto_Sans_Devanagari({ variable: "--font-noto-deva", subsets: ["devanagari"], weight: ["400", "600", "700"] });
 // Used only by the "Readable font" accessibility adjustment.
-const readable = Atkinson_Hyperlegible_Next({ variable: "--font-readable", subsets: ["latin"], preload: false, adjustFontFallback: false });
+// Self-hosted (SIL OFL): next/font/google has no fallback metrics for this family and logs a
+// warning on every compile; the local loader doesn't need them.
+const readable = localFont({
+  src: "../../fonts/AtkinsonHyperlegibleNext-Variable.woff2",
+  weight: "200 800",
+  variable: "--font-readable",
+  preload: false,
+  adjustFontFallback: false,
+});
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -38,10 +48,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = await getDictionary();
   return {
-    metadataBase: new URL("https://arunfolioproductdesigner.netlify.app"),
+    metadataBase: new URL(SITE_URL),
     title: dict.ui.meta.title,
     description: dict.ui.meta.description,
     openGraph: { title: dict.ui.meta.title, description: dict.ui.meta.description, type: "website", locale: localeMeta[locale].og },
+    twitter: { card: "summary_large_image", title: dict.ui.meta.title, description: dict.ui.meta.description },
     alternates: {
       canonical: `/${locale}`,
       languages: Object.fromEntries(locales.map((l) => [localeMeta[l].htmlLang, `/${l}`])),

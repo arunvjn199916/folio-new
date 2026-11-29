@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import type { Block, CaseStudy, Outcome } from "@/content/case-studies/types";
+import type { Block, Outcome } from "@/content/case-studies/types";
 import { Reveal } from "@/components/ui/Motion";
 import { Browser, Phone } from "./Devices";
 import { QuestionList } from "./QuestionList";
@@ -32,7 +32,6 @@ const OUTCOME_STYLE: Record<Outcome, string> = {
   fail: "bg-[#d64545]",
 };
 
-type Brand = CaseStudy["brand"];
 
 // Reading column and full-bleed widths (Tushar: ~560px text, bands edge to edge).
 const COL = "mx-auto w-full max-w-[640px] px-6";
@@ -42,7 +41,7 @@ const H2 = "font-display text-[clamp(30px,3.8vw,60px)] leading-[0.95] font-[650]
 const EYEBROW = "font-mono text-[11px] font-semibold tracking-[0.16em] text-ink-3 uppercase";
 const BODY = "text-[15.5px] leading-[1.7] text-ink-2";
 
-export function BlockView({ block, brand, labels, variant }: { block: Block; brand: Brand; labels: CaseLabels; variant?: "questions" }) {
+export function BlockView({ block, labels, variant }: { block: Block; labels: CaseLabels; variant?: "questions" }) {
   // The first problem list renders as the reference's "questions" list that lights up on scroll.
   if (variant === "questions" && block.kind === "numbered") return <QuestionList title={block.title} intro={block.intro} items={block.items} />;
   switch (block.kind) {
@@ -103,6 +102,11 @@ export function BlockView({ block, brand, labels, variant }: { block: Block; bra
         <Reveal className={COL}>
           <h2 data-reveal className={H2}>{block.title}</h2>
           {block.intro && <p data-reveal className={cn(BODY, "mt-2")}>{block.intro}</p>}
+          {block.targets && (
+            <p data-reveal className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-[13px] font-semibold text-accent">
+              <span aria-hidden className="size-1.5 rounded-full bg-accent" /> {labels.targets}
+            </p>
+          )}
           <div className="mt-5 grid grid-cols-2 gap-3">
             {block.items.map((m) => (
               <div
@@ -116,7 +120,6 @@ export function BlockView({ block, brand, labels, variant }: { block: Block; bra
               </div>
             ))}
           </div>
-          {block.targets && <p data-reveal className="mt-3 font-mono text-[11px] text-ink-3">{labels.targets}</p>}
         </Reveal>
       );
 

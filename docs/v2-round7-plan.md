@@ -35,7 +35,7 @@ notes. Measured with Playwright before and after (1440 × 900 desktop, iPhone 13
 | Header hover | `Nav.tsx`: `wide` / `scrolled` / `peek` state; hovering the pill unfolds the bar, leaving folds it after 220 ms; the scrolled bar gets a solid background | ✅ |
 | Music | Opt-in: hidden until "Play music" in the footer; × closes it; choice remembered | ✅ |
 | Chat button | On phones it waits until the hero (which has its own "Ask my AI") has scrolled away, so it no longer covers hero text | ✅ |
-| Harbor label | New provenance label **"Client work · AI layer is a concept"** (`aiConcept` on the case study, `caseLabel()` helper) — the portal flows shipped, "Ask Harbor" is a concept | ✅ web + mobile |
+| Harbor label | **"Client work · Shipped"** for both Harbor cases (confirmed by Arun in round 7.2; `caseLabel()` helper) | ✅ web + mobile |
 | Unfinished projects | `draft: true` on AI search for IR, AI Design Canvas, Feedback portal: hidden from home, nav, `/case-studies`, sitemap and routes (404); still known to the portfolio assistant as "case study in progress" | ✅ content plan in §4 |
 | Résumé | Explicit choice instead of IP guessing: header/hero → International (`/api/resume?v=international`), footer lists **International** and **India**; old `…Resume-2026-10.pdf` (wrong LinkedIn, old numbers) deleted | ✅ |
 | Sitemap | Adds `/about`, `/case-studies`, `/design-system`; drafts excluded | ✅ |
@@ -54,10 +54,7 @@ notes. Measured with Playwright before and after (1440 × 900 desktop, iPhone 13
 | Phones: horizontal scroll | ✅ none on `/en`, `/en/about`, `/en/case-studies` |
 | axe WCAG 2.2 AA | ✅ **0 violations** — 12 pages × 2 themes, EN / TA / HI (`docs/v2-round7-axe-report.txt`). Fixed on the way: the dimmed "scroll-lit" questions on case-study pages (`text-ink/25` → `text-ink-3`, now ≥ 3:1 before they light up) |
 
-Open / not changed in this round:
-- Magnil still claims "+30% operational efficiency" — keep only if Arun can explain how it was measured.
-- The case-study "What success looks like" numbers are labelled as targets in small print; consider making that label more prominent.
-- The two résumé PDFs are unchanged (2 pages, no metrics); the résumé rewrite is a separate task.
+Open after round 7 (resolved in round 7.2, §5): Magnil "+30%", the small-print targets label, the two-page résumés.
 
 ## 4. Security fix (round 7.1)
 
@@ -69,7 +66,25 @@ Open / not changed in this round:
 | Checks | `tsc` ✅ · `eslint` 0 errors ✅ · `next build` first run, no warning ✅ · `next dev` starts and serves `/en`, `/about`, `/case-studies`, a case study, `/ta`, `/hi` with a clean browser console ✅ | ✅ |
 | Known dev-only note | `next/font` logs "Failed to find font override values for Atkinson Hyperlegible Next" (the optional readable font in the accessibility panel) — harmless, the font has `adjustFontFallback: false`; listed for the next round | open |
 
-## 5. Next — content for the three hidden case studies (needs Arun's input)
+## 5. Round 7.2 — claims, résumé, link previews, clean build
+
+Arun confirmed (round 7.2): the counts below can be explained in an interview; Magnil's "+30%" cannot; Harbor (web + mobile) is shipped.
+
+| Item | Decision | Status |
+|---|---|---|
+| Résumé | Rebuilt as **one page** for both versions by a committed generator (`scripts/build-resume.py`): honest summary (5+ years in design, 3+ in SaaS/FinTech), counts back in — **9 usability sessions, 11 audit issues, 4 products, 6+ clients, MVP in 6 weeks to 500+ beta users at 4.2/5** — Embarckle web design, links to the Orion / Shareline / Harbor case studies, skills cut to 4 lines; Helvetica (ATS-safe, text extracts cleanly) | ✅ both 1 page |
+| Same counts on the site | Experience bullets and the retirement-MVP summary now carry the confirmed counts, so the résumé and the site agree | ✅ EN / TA / HI |
+| Magnil | "+30% operational efficiency" removed (card summary, case meta, metrics block); the block now shows the scope (3 roles, 35+ screens, 12 weeks) | ✅ EN / TA / HI |
+| Targets label | "Targets — not measured results" is now a visible accent pill above the metric cards, not small print below | ✅ |
+| Harbor | Label "Client work · Shipped"; the provenance-label code is back to two cases (`aiConcept` removed). Flagged for Arun: the mobile case has a band titled "Concept: Ask Harbor in your pocket — added for this portfolio", and some screenshots carry "a portfolio concept" in the image itself | ✅ / ❓ confirm the band |
+| Link previews | `src/app/[lang]/opengraph-image.tsx`: 1200×630 card (status, headline, name, address) pre-rendered per language at build time; `twitter:card = summary_large_image` | ✅ |
+| Site address | One constant (`src/lib/site.ts`) used by metadata, sitemap, robots and the preview card | ✅ |
+| Dev font warning | Turbopack's built-in Google-font loader ignored `adjustFontFallback: false` for Atkinson Hyperlegible Next and logged a warning on every compile; the font is now self-hosted with `next/font/local` (`src/fonts/`, SIL OFL note added) | ✅ no warning |
+| Lint warnings | Unused `brand` prop on `BlockView`, unused `CaseStudy` type import, unused HoverCard imports in the DS demos removed | ✅ 0 warnings |
+
+Verification (round 7.2): `tsc` ✅ · `eslint` **0 errors, 0 warnings** ✅ · `next build` ✅ (no warnings) · `npm audit` 0 ✅ · axe WCAG 2.2 AA **0 violations** (12 pages × 2 themes) ✅ · intro ~3.5 s, none on repeat / deep links ✅ · header hover ✅ · home 5.1 screens (desktop) ✅ · `next dev` runs with a clean console ✅
+
+## 6. Next — content for the three hidden case studies (needs Arun's input)
 
 Same structure as the published cases (hero → what success looks like → background → research → the design question
 → what I designed → validation → learnings), so they slot into `content/case-studies/` and drop `draft: true` when done.
