@@ -64,5 +64,4 @@ export const processNotes = [
 export const education = [
   { title: "Advanced Program in Design & Technology", place: "Buff Creative College, Coimbatore", years: "Sep 2022 – Jun 2023" },
   { title: "B.Tech — Information Technology", place: "Sathyabama Institute of Science and Technology, Chennai", years: "2016 – 2020" },
-  { title: "Python Programming", place: "Qtree Technology", years: "2021" },
 ];

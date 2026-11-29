@@ -45,7 +45,7 @@ export function QuestionList({ title, intro, items }: { title: string; intro?: s
           <li key={i} className="ql-row group py-6 md:py-8">
             <p className="font-mono text-[11px] text-ink-3">{String(i + 1).padStart(2, "0")}</p>
             {it.title && (
-              <p className="mt-2 font-display text-[clamp(24px,2.6vw,40px)] leading-[1] font-[650] tracking-[-0.035em] text-ink/25 uppercase transition-colors duration-500 group-[.is-on]:text-ink">
+              <p className="mt-2 font-display text-[clamp(24px,2.6vw,40px)] leading-[1] font-[650] tracking-[-0.035em] text-ink-3 uppercase transition-colors duration-500 group-[.is-on]:text-ink">
                 {it.title}
               </p>
             )}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, animate } from "motion/react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { isBool, safeStore } from "@/lib/utils";
 
@@ -15,6 +15,10 @@ const CHAT_CLEARANCE = 84;
 // Netlify injects its "Powered by Netlify" badge bottom-right; the player parks above it.
 const BADGE_CLEARANCE = 56;
 const BOTTOM: Record<"bl" | "br", number> = { bl: GAP + CHAT_CLEARANCE, br: GAP + BADGE_CLEARANCE };
+
+/** Dispatch on window to open the player (e.g. the footer's "Play music"). It is off by default. */
+export const OPEN_MUSIC_EVENT = "portfolio:open-music";
+const ON_KEY = "player-on";
 
 type Corner = "tl" | "tr" | "bl" | "br";
 const isCorner = (v: unknown): v is Corner => v === "tl" || v === "tr" || v === "bl" || v === "br";
@@ -29,6 +33,8 @@ const anchor = (c: Corner): React.CSSProperties => ({
   collapsible to a pill. It is anchored to a corner with CSS (so minimising, expanding and
   resizing the window keep it there). Dragging moves it freely; on release it springs to the
   nearest corner. Corner and minimised state persist locally.
+  Round 7: opt-in. Nothing floats over the page until the visitor asks for music
+  (OPEN_MUSIC_EVENT); the × closes it again and the choice is remembered.
 */
 export function MusicPlayer() {
   const { profile, ui } = useI18n().dict;
@@ -38,15 +44,32 @@ export function MusicPlayer() {
   const [free, setFree] = useState<{ x: number; y: number } | null>(null);
   const [min, setMin] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const [on, setOn] = useState(false);
   const drag = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- browser-only preferences, read after mount */
     setCorner(safeStore.get("player-corner", isCorner) ?? "br");
-    setMin(safeStore.get("player-min", isBool) ?? true); // v2: starts minimised so it never covers the hero CTAs
+    setMin(safeStore.get("player-min", isBool) ?? true); // starts minimised so it never covers content
+    setOn(safeStore.get(ON_KEY, isBool) ?? false);
     setMounted(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
+
+  useEffect(() => {
+    const open = () => {
+      setOn(true);
+      setMin(false);
+      safeStore.set(ON_KEY, true);
+    };
+    window.addEventListener(OPEN_MUSIC_EVENT, open);
+    return () => window.removeEventListener(OPEN_MUSIC_EVENT, open);
+  }, []);
+
+  const close = () => {
+    setOn(false);
+    safeStore.set(ON_KEY, false);
+  };
 
   const onDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("button") || !box.current) return;
@@ -98,7 +121,7 @@ export function MusicPlayer() {
     });
   };
 
-  if (!mounted) return null;
+  if (!mounted || !on) return null;
 
   return (
     <motion.div
@@ -125,6 +148,7 @@ export function MusicPlayer() {
           </div>
           <span className="font-mono text-[11px] tracking-[0.12em] whitespace-nowrap text-[#f7f1e3]/90 uppercase">{t.nowPlaying}</span>
         </div>
+        <div className="flex items-center gap-1">
         <button
           onClick={toggle}
           title={min ? t.expand : t.minimize}
@@ -133,6 +157,15 @@ export function MusicPlayer() {
         >
           {min ? <Plus size={14} /> : <Minus size={14} />}
         </button>
+        <button
+          onClick={close}
+          title={t.close}
+          aria-label={t.close}
+          className="grid size-6 shrink-0 place-items-center rounded-md text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+        >
+          <X size={14} />
+        </button>
+        </div>
       </div>
       <AnimatePresence initial={false}>
         {!min && (

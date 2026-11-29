@@ -1,5 +1,5 @@
 import "server-only";
-import { profile, hero, about, crawl } from "@/content/profile";
+import { profile, hero, about, aboutPage } from "@/content/profile";
 import { roles } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { skillPills, toolGroups, process, education } from "@/content/skills";
@@ -15,18 +15,18 @@ function knowledge() {
     `NAME: ${profile.name}`,
     `ROLE: ${profile.role} — currently ${profile.currently.title} at ${profile.currently.company}`,
     `LOCATION: ${profile.location}`,
-    `CONTACT: email ${profile.email}; LinkedIn ${profile.links.linkedin}; Behance ${profile.links.behance}; resume download on the site (Resume button).`,
+    `CONTACT: email ${profile.email}; LinkedIn ${profile.links.linkedin}; Behance ${profile.links.behance}; resume on the site in two versions — International (default) and India (Resume links in the header and footer).`,
     `SUMMARY: ${text(hero.bio)}`,
     `POSITIONING: Engineer turned AI-first product designer. ${hero.sub}`,
     `ABOUT: ${about.greeting} ${about.paragraphs.map(text).join(" ")}`,
-    `STORY: ${crawl.paragraphs.join(" ")}`,
+    `STORY: ${aboutPage.homeTitle} ${aboutPage.statement.body.join(" ")}`,
     `FOCUS AREAS: ${hero.marquee.join(", ")}`,
     "",
     "EXPERIENCE:",
     ...roles.map((r) => `- ${r.role}, ${r.company} (${r.location}), ${r.from} – ${r.to}: ${r.bullets.map(text).join(" ")}`),
     "",
     "PROJECTS:",
-    ...projects.map((p) => `- ${p.title} [${p.audience}, ${p.descriptor}${p.wip ? ", case study in progress" : ""}]: ${p.summary}`),
+    ...projects.map((p) => `- ${p.title} [${p.audience}, ${p.descriptor}${p.wip || p.draft ? ", case study in progress" : ""}]: ${p.summary}`),
     "",
     `SKILLS: ${skillPills.join(", ")}`,
     `TOOLS: ${toolGroups.map((g) => `${g.label}: ${g.tools.map((t) => t.name).join(", ")}`).join("; ")}`,
@@ -35,7 +35,7 @@ function knowledge() {
     "",
     `HOW HE USES AI: ${aiWorkflow.phases.map((p) => `${p.title}${p.tools ? ` (${p.tools})` : ""}: ${p.body.join(" ")}`).join(" ")}`,
     "",
-    "SITE SECTIONS: Hero, About, Work (projects), Journey (experience timeline), Skills, Tools, Process & Education, Testimonials, Contact, and an AI Workflow page at /ai-workflow.",
+    "SITE: home (hero, selected work, experience, about, contact); /case-studies (every case study and a UI archive); /about (story, how he works, education, toolbox); /design-system (Aura); /ai-workflow.",
     `FOCUS: ${profile.tagline}`,
     `LANGUAGES: English (fluent), Tamil (native). AVAILABILITY: ${profile.availability}; open to full-time roles.`,
   ].join("\n");

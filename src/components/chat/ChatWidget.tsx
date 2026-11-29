@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Briefcase, Mail, Mic, Sparkles, Square, User, Volume2, VolumeX, X } from "lucide-react";
 import { Orb } from "./Orb";
 import { useVoice } from "./useVoice";
@@ -85,6 +86,11 @@ export function ChatWidget() {
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  // Phones: the hero has its own "Ask my AI about me" link, so the floating button waits until
+  // the hero has scrolled away instead of covering the hero's text and buttons.
+  const [heroInView, setHeroInView] = useState(false);
+  useHeroInView(setHeroInView);
+
   useEffect(() => {
     const openChat = () => setOpen(true);
     window.addEventListener(OPEN_CHAT_EVENT, openChat);
@@ -158,7 +164,7 @@ export function ChatWidget() {
     <>
       {/* FAB */}
       <AnimatePresence>
-        {!open && (
+        {!open && !heroInView && (
           <motion.button
             key="fab"
             initial={{ opacity: 0, scale: 0.6, y: 20 }}
@@ -403,4 +409,32 @@ function TypingDots({ label }: { label: string }) {
       ))}
     </span>
   );
+}
+
+/** Width below which the floating chat button yields to the hero's own "Ask my AI" link. */
+const PHONE_MAX = 767;
+
+/** Tracks whether the home hero (#top) is on screen on phones; false everywhere else. */
+function useHeroInView(set: (inView: boolean) => void) {
+  const pathname = usePathname();
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    const phone = window.matchMedia(`(max-width: ${PHONE_MAX}px)`);
+    if (!hero) {
+      set(false);
+      return;
+    }
+    let visible = false;
+    const apply = () => set(phone.matches && visible);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      apply();
+    });
+    io.observe(hero);
+    phone.addEventListener("change", apply);
+    return () => {
+      io.disconnect();
+      phone.removeEventListener("change", apply);
+    };
+  }, [pathname, set]);
 }

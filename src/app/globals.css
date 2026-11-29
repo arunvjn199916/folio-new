@@ -9,49 +9,52 @@
    stickers, the orb, the always-dark music player) are intentionally not tokens. */
 :root {
   /* v2 palette — brand colours: black red #100001, crimson #dc0208, champagne #ffef93.
-     Light theme: champagne cream page, black-red text, crimson accent. */
+     Light theme (round 7): a calm warm-neutral page, near-black ink and a deep burgundy
+     accent, so CTAs read as brand rather than as error states. Every band follows the
+     theme — there are no forced-dark sections in light mode. */
   color-scheme: light;
-  --c-paper: #f6f1e7; /* page background */
-  --c-ink: #100001;
-  --c-ink-2: #4a2b29;
-  --c-ink-3: #6e5450;
-  --c-line: rgba(16, 0, 1, 0.12);
+  --c-paper: #f5f3ee; /* page background */
+  --c-ink: #16110f;
+  --c-ink-2: #4b4440;
+  --c-ink-3: #675e59; /* 5.6:1 on paper */
+  --c-line: rgba(22, 17, 15, 0.12);
   --c-card: #ffffff; /* solid cards */
-  --c-surface: #fffcf5; /* translucent panels use surface/NN */
-  --c-surface-3: #eee5d3; /* chips, subtle fills */
-  --c-on-ink: #f6f1e7; /* text on ink-filled buttons */
-  --c-night: #100001; /* the dark bands (skills, tools, journey) */
-  --c-on-night: #f7f1e3;
+  --c-surface: #fbfaf7; /* translucent panels use surface/NN */
+  --c-surface-3: #ebe7df; /* chips, subtle fills */
+  --c-on-ink: #f5f3ee; /* text on ink-filled buttons */
+  --c-night: #ece7de; /* "stage" bands (case-study showcases, footer): tinted, not black, in light */
+  --c-on-night: #16110f;
   --c-note: #fffbea; /* handwritten note paper */
   --c-photo: #ffffff; /* polaroid / window frames */
   --c-on-photo: #5a3a38;
-  --c-loader: #f6f1e7;
-  --c-dot: rgba(16, 0, 1, 0.12);
-  --c-glow: 220 2 8; /* rgb triplet for the cursor dot glow */
-  --c-grain-1: #ffef93;
-  --c-grain-2: #ffd3c8;
-  --c-grain-3: #fff3cf;
-  --c-grain-4: #fbf6e9;
-  --c-sky-1: #ffe7c2; /* footer sky */
-  --c-sky-2: #ffc9bd;
+  --c-loader: #f5f3ee;
+  --c-dot: rgba(22, 17, 15, 0.1);
+  --c-glow: 122 18 24; /* rgb triplet for the cursor dot glow */
+  --c-grain-1: #f3ead2;
+  --c-grain-2: #efdcd5;
+  --c-grain-3: #f6efdf;
+  --c-grain-4: #f5f3ee;
+  --c-sky-1: #f1e6d3; /* footer sky */
+  --c-sky-2: #ead6cf;
   --c-cloud: #ffffff;
   --c-highlight: #ffef93;
 
   /* brand */
-  --c-accent: #c40007; /* CTA pills, active dots, active nav (6.1:1 on paper) */
+  --c-accent: #7a1218; /* CTA pills, active dots, active nav (10:1 on paper) */
   --c-on-accent: #ffffff;
   --c-crimson: #dc0208; /* glows, fills, large display words */
-  --c-crimson-text: #b8000a; /* AA-safe red text */
+  --c-on-crimson: #ffffff; /* text on crimson fills (the intro's name block) */
+  --c-crimson-text: #9b1219; /* AA-safe red text */
   --c-champagne: #ffef93;
-  --c-space-1: #f6f1e7; /* hero / colour-bleed gradient */
-  --c-space-2: #f8e6c4;
-  --c-space-3: #f2c7b8;
-  --c-globe-dot: 74 43 41; /* rgb triplets read by the globe canvas */
-  --c-globe-lit: 196 0 7;
-  --c-globe-rim: 196 0 7;
-  --c-globe-rim-hi: 196 0 7;
-  --c-globe-body: 252 248 239;
-  --c-globe-glow: 0.35; /* light theme: crisp rim, no pink haze */
+  --c-space-1: #f5f3ee; /* hero gradient */
+  --c-space-2: #efe8dc;
+  --c-space-3: #e8d9cf;
+  --c-globe-dot: 75 68 64; /* rgb triplets read by the globe canvas */
+  --c-globe-lit: 122 18 24;
+  --c-globe-rim: 122 18 24;
+  --c-globe-rim-hi: 122 18 24;
+  --c-globe-body: 250 248 244;
+  --c-globe-glow: 0.2; /* light theme: crisp rim, no haze */
 
   /* legacy pastel names, remapped into the brand family */
   --c-sky: #ffd9c9;
@@ -61,14 +64,14 @@
   --c-mint: #fff0b8;
   --c-butter: #ffef93;
 
-  --c-violet: #b8000a;
-  --c-blue: #b8000a;
+  --c-violet: #7a1218;
+  --c-blue: #7a1218;
   --c-green: #18874a;
-  --c-red: #dc0208;
+  --c-red: #b3261e;
 
   --radius: 20px;
-  --card-shadow: 0 1px 2px rgba(16, 0, 1, 0.06), 0 8px 24px -12px rgba(16, 0, 1, 0.2);
-  --card-shadow-hover: 0 2px 4px rgba(16, 0, 1, 0.06), 0 16px 40px -12px rgba(16, 0, 1, 0.3);
+  --card-shadow: 0 1px 2px rgba(22, 17, 15, 0.05), 0 8px 24px -14px rgba(22, 17, 15, 0.18);
+  --card-shadow-hover: 0 2px 4px rgba(22, 17, 15, 0.06), 0 16px 40px -14px rgba(22, 17, 15, 0.26);
   --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -103,6 +106,7 @@
   --c-accent: #ffef93;
   --c-on-accent: #100001;
   --c-crimson: #dc0208;
+  --c-on-crimson: #ffffff;
   --c-crimson-text: #ff4d4f;
   --c-champagne: #ffef93;
   --c-space-1: #100001;
@@ -163,6 +167,7 @@
   --color-accent: var(--c-accent);
   --color-on-accent: var(--c-on-accent);
   --color-crimson: var(--c-crimson);
+  --color-on-crimson: var(--c-on-crimson);
   --color-crimson-text: var(--c-crimson-text);
   --color-champagne: var(--c-champagne);
 
@@ -254,41 +259,27 @@ body::before {
 :where(:root:lang(ta), :root:lang(hi)) :is(h1, h2, h3, .display-xl, .display-l, .display-m)[class*="max-w-["] {
   max-width: none;
 }
-/* Hero lines on phones: a touch smaller than display-xl so two-word lines fit 360px. */
-@media (max-width: 767px) {
-  .hero-line {
-    font-size: clamp(30px, 8.6vw, 46px);
-  }
-}
 /* Display styles set a 0.9 line-height on the element itself; Brahmic scripts need room
    above and below the letters, so override it there too. */
 :where(:root:lang(ta), :root:lang(hi)) :is(.display-xl, .display-l, .display-m) {
   line-height: 1.22 !important;
 }
+/* Hero headline in Tamil / Hindi: mixed case, roomier, smaller (long words, stacked marks). */
+:where(:root:lang(ta), :root:lang(hi)) .hero-title {
+  text-transform: none;
+  line-height: 1.25;
+  font-size: clamp(26px, 6.4vw, 34px);
+  max-width: none;
+}
 @media (min-width: 768px) {
-  :where(:root:lang(ta), :root:lang(hi)) .hero-line {
-    font-size: clamp(34px, 4.3vw, 80px) !important;
+  :where(:root:lang(ta), :root:lang(hi)) .hero-title {
+    font-size: clamp(32px, 3.2vw, 56px);
   }
 }
-@media (max-width: 767px) {
-  :where(:root:lang(ta), :root:lang(hi)) #top h1 {
-    margin-bottom: 1rem;
-  }
-  :where(:root:lang(ta), :root:lang(hi)) #top .hero-fade p {
-    font-size: 15px;
-    line-height: 1.5;
-  }
-}
-@media (max-width: 767px) {
-  :where(:root:lang(ta), :root:lang(hi)) .hero-line {
-    font-size: clamp(22px, 5.9vw, 28px) !important;
-    line-height: 1.16 !important;
-  }
-}
-/* Justified crawl text leaves rivers between long Tamil/Hindi words — centre it instead. */
-:where(:root:lang(ta), :root:lang(hi)) .cr-body {
-  text-align: center;
-  hyphens: none;
+/* Intro overlay: the head script sets data-intro="off" (INTRO_OFF in lib/preferences/keys.ts)
+   before paint when the intro must not play. */
+:root[data-intro="off"] [data-intro-root] {
+  display: none;
 }
 
 /* ── Shared bits ── */
@@ -339,6 +330,21 @@ body::before {
   }
   .display-m {
     font-size: clamp(40px, 4.4vw, 84px);
+  }
+}
+/* Round 7 hero headline: display-l weight, sized so ~14 characters fit beside the globe. */
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variation-settings: "wght" 650;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  font-size: clamp(36px, 10vw, 54px);
+}
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(44px, 4.6vw, 88px);
   }
 }
 /* Tamil / Hindi have no case and break with negative tracking: mixed case, roomier, smaller. */
@@ -405,12 +411,10 @@ body::before {
   padding: 0 0.6rem;
 }
 
-/* Sections that stay dark in both themes: children using ink tokens read as light text. */
+/* "Stage" bands (bg-night): dark in the dark theme, a tinted surface in the light theme.
+   Children use ink / on-night tokens, so they read correctly on either. */
 .dark-stage {
-  --c-ink: #f7f1e3;
-  --c-ink-2: #c9bcae;
-  --c-ink-3: #8f8278;
-  --c-line: rgba(247, 241, 227, 0.12);
+  color: var(--c-on-night);
 }
 
 /* floating product screen on the home case-study cards */

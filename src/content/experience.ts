@@ -32,7 +32,7 @@ export const roles: Role[] = [
     initials: "CS",
     tint: "#cdb8ff",
     bullets: [
-      [{ text: "Lead " }, { text: "AI-first product design", bold: true }, { text: " for US retirement (401(k)) platforms — AI search, voice and agentic workflows." }],
+      [{ text: "Design " }, { text: "AI features for US retirement (401(k)) platforms", bold: true }, { text: " — AI search, voice and agentic workflows." }],
       [{ text: "Defined " }, { text: "AI trust patterns", bold: true }, { text: " for regulated finance: citations, confirmations before transactions, fallbacks." }],
       [{ text: "Ran " }, { text: "usability sessions", bold: true }, { text: " and a UX audit of the participant portals, turning findings into prioritised fixes." }],
       [{ text: "Designed an " }, { text: "AI search & command experience", bold: true }, { text: " for discovery, navigation and task execution across every module." }],
@@ -64,7 +64,7 @@ export const roles: Role[] = [
     initials: "EM",
     tint: "#bff0e0",
     bullets: [
-      [{ text: "Worked on client-facing web apps across the " }, { text: "full development lifecycle", bold: true }, { text: " — the engineering lens behind build-ready designs." }],
+      [{ text: "Designed " }, { text: "websites for clients", bold: true }, { text: " — layouts, page flows and responsive UI — and built parts of them, through to launch." }],
       [{ text: "Wrote " }, { text: "UI requirements and specifications", bold: true }, { text: " connecting engineering, QA and business stakeholders." }],
     ],
     shots: ["#bff0e0", "#cdb8ff", "#a8d8ff"],

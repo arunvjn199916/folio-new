@@ -1,28 +1,22 @@
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Work } from "@/components/sections/Work";
-import { Archive } from "@/components/sections/Archive";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Experience } from "@/components/sections/Experience";
-import { Crawl } from "@/components/sections/Crawl";
-import { HowIWork } from "@/components/sections/HowIWork";
+import { About } from "@/components/sections/About";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
 import { showTestimonials } from "@/content/extras";
 
-// v2 home, in the reference's order: hero → about → projects → archive → case studies →
-// experience → story crawl → how I work → testimonials (once real) → contact.
+// Round 7 home — five sections, one job each:
+// hero (who + what) → selected work (proof) → experience (where) → about (the person) →
+// testimonials (once real) → contact. The full project list and archive live on /case-studies,
+// the process and toolbox on /about.
 export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Work />
       <CaseStudies />
-      <Archive />
       <Experience />
-      <Crawl />
-      <HowIWork />
+      <About />
       {showTestimonials && <Testimonials />}
       <Contact />
     </>

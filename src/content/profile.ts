@@ -15,7 +15,7 @@ export type Profile = {
   availability: string;
   email: string;
   currently: { title: string; company: string };
-  links: { linkedin: string; behance: string; resume: string };
+  links: { linkedin: string; behance: string; resume: string; resumeIndia: string };
   spotifyEmbed: string;
 };
 
@@ -31,39 +31,30 @@ export const profile: Profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/arun-vijayan-7a103316b/",
     behance: "https://www.behance.net/arunvijayan6",
-    resume: "/api/resume",
+    // Two résumé versions, chosen explicitly (no location guessing): International is the default.
+    resume: "/api/resume?v=international",
+    resumeIndia: "/api/resume?v=india",
   },
   // Spotify album chosen for the Now Playing window.
   spotifyEmbed: "https://open.spotify.com/embed/album/4AGLzJHGevDOnuHsQ0gxO5?utm_source=generator&theme=0",
 };
 
 export const hero = {
-  // v2 hero: two uppercase statements over the globe (statement one dims on scroll).
-  eyebrow: "AI-first product designer · Chennai, India",
-  status: "Available for full-time roles — worldwide & remote",
+  // Round 7 hero: one message (the headline), one line of proof, two actions.
+  eyebrow: "Product designer · Chennai, India",
+  status: "Available for full-time roles",
+  // Headline lines; the first group is the claim, the second the builder twist.
   statements: [
-    ["Hi, I'm", "Arun Vijayan."],
-    ["Engineer turned", "designer."],
+    ["I design AI products", "people trust"],
+    ["— and build them."],
   ],
-  sub: "Product designer with 5+ years in enterprise SaaS and FinTech — today designing AI search, voice and agentic experiences for US retirement platforms at Congruent Solutions.",
-  lead: "I'm Arun Vijayan, a product designer who",
-  words: [
-    { text: "designs agentic AI experiences.", color: "var(--c-violet)" },
-    { text: "ships with Claude & Cursor.", color: "var(--c-pink)" },
-    { text: "builds design systems.", color: "var(--c-blue)" },
-    { text: "designs for trust in FinTech.", color: "var(--c-green)" },
-  ],
+  sub: "3+ years designing enterprise SaaS and FinTech products, 5+ in design overall. Today I design AI search and assistant workflows for US retirement platforms at Congruent Solutions — and prototype them in real code.",
+  // Used by the portfolio assistant's knowledge base (lib/chat/knowledge.ts).
   bio: rich([
     { text: "AI-first product designer with 5+ years of experience, including 3+ years in enterprise SaaS and FinTech. I design AI-powered search, voice and agentic experiences for US retirement (401(k)) platforms — and use " },
     { text: "Claude and Cursor to go from research to validated prototypes faster", bold: true },
     { text: "." },
   ]),
-  stack: ["Figma", "Claude", "Claude Code", "Cursor", "Framer", "Miro", "Notion", "Adobe XD"],
-  stats: [
-    { value: 5, suffix: "+", label: "Years in design" },
-    { value: 3, suffix: "+", label: "Years in enterprise SaaS & FinTech" },
-    { value: 4, suffix: "", label: "Product teams shipped with" },
-  ],
   marquee: [
     "Agentic AI",
     "AI Search",
@@ -76,25 +67,13 @@ export const hero = {
     "UX Research",
     "WCAG 2.2",
   ],
-  polaroidCaption: "Based in Chennai, TN",
-};
-
-// v2 "hire" rows above the footer.
-export const hire = {
-  eyebrow: "Next step",
-  title: "What are you hiring for?",
-  rows: [
-    { label: "A full-time product designer", kind: "email" as const },
-    { label: "A look at my résumé", kind: "resume" as const },
-    { label: "Just saying hello", kind: "linkedin" as const },
-  ],
 };
 
 export const about = {
   greeting: "Engineer first. Designer by choice.",
   paragraphs: richList([
     [
-      { text: "I'm Arun, an AI-first product designer in Chennai. At Congruent Solutions I lead design for enterprise US retirement (401(k)) platforms — turning legacy dashboards into " },
+      { text: "I'm Arun, an AI-first product designer in Chennai. At Congruent Solutions I design for enterprise US retirement (401(k)) platforms — turning legacy dashboards into " },
       { text: "AI workspaces", highlight: true },
       { text: " that participants, plan sponsors and administrators can act on with confidence." },
     ],
@@ -114,16 +93,15 @@ export const about = {
   workedWith: ["Congruent Solutions", "Euroland IR", "Embarckle", "Apexs Automation"],
 };
 
-// v2 About page (reference: eezyinn /agency/). Home uses `hero` + the first statement.
+// About page (round 7: intro + story, how I work, education & toolbox). Home uses homeTitle/hook/traits.
 export const aboutPage = {
   eyebrow: "Arun Vijayan / About",
   title: "I'm Arun Vijayan.",
   line: "AI-first product designer from Chennai. I design products people understand — and I build the prototypes myself.",
   more: "Know more",
-  // Home About: personal facts that appear nowhere else on the home page — no name, companies,
-  // career story or process (the hero, Experience, the crawl and How I work already say those)
-  homeTitle: "Complex in. Simple out.",
-  hook: "Give me the brief everyone finds intimidating — money, data, AI — and I'll make it feel simple.",
+  // Home About strip: the career story in one line (it moved here from the hero), then traits.
+  homeTitle: "Engineer turned designer.",
+  hook: "I started out writing code, so I design what can actually be built — and prototype it myself.",
   traits: [
     { title: "Trained in both worlds", body: "B.Tech in Information Technology, then an advanced programme in design & technology." },
     { title: "Prototypes in real code", body: "Claude, Cursor and enough TypeScript to put working prototypes in front of users." },
@@ -137,40 +115,11 @@ export const aboutPage = {
       "That mix is my favourite tool. I can sit with users in the morning, map the system at noon and hand engineering a working prototype by evening.",
     ],
   },
-  companies: { eyebrow: "Who I've worked with", title: "Four teams. One thread." },
   toolbox: { eyebrow: "Toolbox", title: "The tools on my desk." },
-  dna: {
-    eyebrow: "Design DNA",
-    title: "Logic and craft, in one head.",
-    body: "Graphic design gave me the eye, engineering gave me the logic, and enterprise SaaS taught me patience. Today I bring all three to AI products — clear flows, honest states and details that hold up in code.",
-  },
-  base: {
-    eyebrow: "Base",
-    title: "Chennai. For now.",
-    body: "Open to full-time roles anywhere in the world — on-site, hybrid or remote.",
-  },
-  enough: { title: "Enough about me.", body: "My work says the most." },
-};
-
-// v2 story crawl (reference: the agency page's "Episode IV" crawl).
-export const crawl = {
-  intro: "A long time ago, in a design studio in Chennai…",
-  episode: "Episode V",
-  title: "A new designer",
-  paragraphs: [
-    "It began with logos — brand systems for six B2B clients in Chennai.",
-    "Then came code: Python, client web apps, and specs that engineering and QA could trust.",
-    "Curiosity pulled the other way. A year of design and technology at Buff Creative College, and the engineer became a designer.",
-    "At Euroland he gave investor-relations teams AI search that answered in plain language.",
-    "Today, at Congruent Solutions, he designs AI for people's retirement savings — and prototypes it in real code, in days.",
-    "Somewhere between the logic and the craft, he found his favourite job.",
-  ],
-  outro: "The next chapter could be with your team…",
 };
 
 export const greetings = ["Hello", "வணக்கம்", "नमस्ते", "Hola", "Bonjour", "Ciao"];
 
-export const loaderLine = ["Where", "ideas", "ship"];
 
 export const contact = {
   lead: "Let's",

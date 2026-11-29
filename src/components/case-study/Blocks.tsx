@@ -197,7 +197,7 @@ export function BlockView({ block, brand, labels, variant }: { block: Block; bra
                   <p className="mt-4 font-display text-[clamp(24px,2.2vw,34px)] leading-[0.95] font-[650] tracking-[-0.04em] uppercase">{s.title}</p>
                   <p className="mt-4 text-[15px] leading-relaxed text-on-night/75">{s.body}</p>
                 </div>
-                <p className="border-t border-on-night/10 pt-5 text-[16px] leading-snug font-semibold text-[#ffef93]">“{s.quote}”</p>
+                <p className="border-t border-on-night/10 pt-5 text-[16px] leading-snug font-semibold text-accent">“{s.quote}”</p>
               </li>
             ))}
           </ol>
@@ -301,11 +301,11 @@ export function BlockView({ block, brand, labels, variant }: { block: Block; bra
               {block.variants.map((v) => (
                 <figure data-reveal key={v.src}>
                   <Phone src={v.src} alt={v.label} sizes="170px" />
-                  <figcaption className="mt-3 text-center font-sans font-medium text-[15px] text-white/85">{v.label}</figcaption>
+                  <figcaption className="mt-3 text-center font-sans font-medium text-[15px] text-on-night/85">{v.label}</figcaption>
                 </figure>
               ))}
             </div>
-            {block.credit && <p className="mt-8 text-center font-mono text-[10.5px] tracking-wide text-white/70">{block.credit}</p>}
+            {block.credit && <p className="mt-8 text-center font-mono text-[10.5px] tracking-wide text-on-night/70">{block.credit}</p>}
           </Reveal>
         </section>
       );

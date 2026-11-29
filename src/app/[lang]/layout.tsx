@@ -50,9 +50,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Browser chrome colour; mirrors --c-paper for each theme in globals.css (metadata needs literals).
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf6e9" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
     { media: "(prefers-color-scheme: dark)", color: "#100001" },
   ],
 };

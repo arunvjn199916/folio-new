@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/content/projects";
+import { projects, isPublished } from "@/content/projects";
 import { locales, localeMeta } from "@/i18n/config";
 
 const base = "https://arunfolioproductdesigner.netlify.app";
-const paths = ["", "/ai-workflow", ...projects.map((p) => `/work/${p.slug}`)];
+const paths = ["", "/about", "/case-studies", "/design-system", "/ai-workflow", ...projects.filter((p) => isPublished(p) && !p.href).map((p) => `/work/${p.slug}`)];
 
 // Every page in every language, each listing its translations (hreflang).
 export default function sitemap(): MetadataRoute.Sitemap {

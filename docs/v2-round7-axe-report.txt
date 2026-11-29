@@ -1,0 +1,72 @@
+
+### dark /en: 0 rule(s) failing
+
+
+### dark /en/about: 0 rule(s) failing
+
+
+### dark /en/case-studies: 0 rule(s) failing
+
+
+### dark /en/work/orion-support-system: 0 rule(s) failing
+
+
+### dark /en/work/shareline-investor-app: 0 rule(s) failing
+
+
+### dark /en/work/agentic-ai-participant-portal: 0 rule(s) failing
+
+
+### dark /en/work/kairo-ai-personal-assistant: 0 rule(s) failing
+
+
+### dark /en/ai-workflow: 0 rule(s) failing
+
+
+### dark /ta: 0 rule(s) failing
+
+
+### dark /hi: 0 rule(s) failing
+
+
+### dark /ta/about: 0 rule(s) failing
+
+
+### dark /hi/case-studies: 0 rule(s) failing
+
+
+### light /en: 0 rule(s) failing
+
+
+### light /en/about: 0 rule(s) failing
+
+
+### light /en/case-studies: 0 rule(s) failing
+
+
+### light /en/work/orion-support-system: 0 rule(s) failing
+
+
+### light /en/work/shareline-investor-app: 0 rule(s) failing
+
+
+### light /en/work/agentic-ai-participant-portal: 0 rule(s) failing
+
+
+### light /en/work/kairo-ai-personal-assistant: 0 rule(s) failing
+
+
+### light /en/ai-workflow: 0 rule(s) failing
+
+
+### light /ta: 0 rule(s) failing
+
+
+### light /hi: 0 rule(s) failing
+
+
+### light /ta/about: 0 rule(s) failing
+
+
+### light /hi/case-studies: 0 rule(s) failing
+

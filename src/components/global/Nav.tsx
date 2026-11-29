@@ -8,6 +8,7 @@ import { blip, intro } from "@/lib/intro";
 import { useI18n } from "@/i18n/client";
 import { locales, localeMeta, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
+import { isPublished } from "@/content/projects";
 import { theme } from "@/lib/theme";
 import { LogoMark, LogoWordmark } from "@/components/brand/Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -16,6 +17,12 @@ import { A11yTrigger } from "@/components/a11y/A11yTrigger";
 
 const sectionIds = ["about", "work", "experience", "contact"] as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** Width from which the full bar is shown; narrower screens always get the pill. */
+const FULL_BAR_MIN = 1280;
+/** Scroll distance after which the bar folds into the pill. */
+const SCROLL_FOLD = 120;
+/** Grace period before a peeked bar folds again, so moving into the dropdown doesn't close it. */
+const PEEK_CLOSE_MS = 220;
 
 /*
   v2 navigation.
@@ -23,6 +30,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
     two-column mega panel) · segmented language pill · accent CTA.
   · After scrolling (and always below 1280px): the bar folds into a centred pill —
     logo mark · CTA · burger. The burger drops a full menu panel with staggered links.
+    On wide screens, hovering the pill unfolds the full bar from any section.
   Links glow in the accent colour on hover and while their section is on screen.
 */
 export function Nav() {
@@ -31,26 +39,27 @@ export function Nav() {
   const t = ui.nav;
   const pathname = usePathname();
   const onHome = pathname === `/${locale}`;
-  // Pages whose first screen is a dark photo stage: the top bar uses dark-stage colours there.
-  const overDark = pathname === `/${locale}/about`;
   const sectionHref = (id: string) => (onHome ? `#${id}` : `${href("/")}#${id}`);
 
-  const [compact, setCompact] = useState(false);
+  const [wide, setWide] = useState(true); // ≥ FULL_BAR_MIN: the full bar is available
+  const [scrolled, setScrolled] = useState(false);
+  const [peek, setPeek] = useState(false); // pointer over the header after scrolling: show the full bar
+  const compact = !wide || (scrolled && !peek);
   const [menu, setMenu] = useState(false);
   const [mega, setMega] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const megaTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const peekTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => theme.ensure(), []);
 
   useEffect(() => {
-    // The bar folding away closes its dropdown; unfolding it closes the burger menu.
     const onScroll = () => {
-      const c = window.innerWidth < 1280 || window.scrollY > 120;
-      setCompact(c);
-      if (c) setMega(false);
-      else setMenu(false);
+      const w = window.innerWidth >= FULL_BAR_MIN;
+      setWide(w);
+      setScrolled(window.scrollY > SCROLL_FOLD);
+      if (!w) setPeek(false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -69,6 +78,26 @@ export function Nav() {
       io.disconnect();
     };
   }, [pathname]);
+
+  // Folding closes the Work dropdown; unfolding closes the burger menu.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps the two menus exclusive with the layout
+    if (compact) setMega(false);
+    else setMenu(false);
+  }, [compact]);
+
+  // Hovering the folded pill (wide screens) unfolds the full bar; leaving folds it again.
+  const startPeek = () => {
+    if (peekTimer.current) clearTimeout(peekTimer.current);
+    if (wide && scrolled) setPeek(true);
+  };
+  const endPeekSoon = () => {
+    if (peekTimer.current) clearTimeout(peekTimer.current);
+    peekTimer.current = setTimeout(() => {
+      setPeek(false);
+      setMega(false);
+    }, PEEK_CLOSE_MS);
+  };
 
   const closeMenu = useCallback((refocus = true) => {
     setMenu(false);
@@ -110,9 +139,10 @@ export function Nav() {
 
   const workHref = (p: (typeof projects)[number]) => href(p.href ?? `/work/${p.slug}`);
   const shortTitle = (title: string) => title.split(" — ")[0];
-  const aura = projects.find((p) => p.slug === "aura-design-system");
-  const concepts = projects.filter((p) => p.audience === "Concept");
-  const client = projects.filter((p) => p.audience !== "Concept" && p.slug !== "aura-design-system" && !p.wip).slice(0, 4);
+  const listed = projects.filter(isPublished);
+  const aura = listed.find((p) => p.href);
+  const concepts = listed.filter((p) => p.audience === "Concept");
+  const client = listed.filter((p) => p.audience !== "Concept" && !p.href && !p.wip).slice(0, 4);
 
   const links = [
     { id: "about", label: t.about, href: sectionHref("about") },
@@ -130,7 +160,13 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20, filter: "blur(6px)" }}
             transition={{ duration: 0.45, ease: EASE }}
-            className={cn("pointer-events-auto absolute inset-x-0 top-0 flex h-[92px] items-center justify-between gap-6 px-8 xl:px-12", overDark && "dark-stage text-on-night")}
+            onMouseEnter={startPeek}
+            onMouseLeave={endPeekSoon}
+            onFocus={startPeek}
+            className={cn(
+              "pointer-events-auto absolute inset-x-0 top-0 flex h-[92px] items-center justify-between gap-6 px-8 xl:px-12",
+              scrolled && "border-b border-ink/10 bg-paper/85 shadow-[var(--card-shadow)] backdrop-blur-xl",
+            )}
           >
             <Wordmark href={sectionHref("top")} name={profile.name} role={profile.role} />
 
@@ -225,7 +261,7 @@ export function Nav() {
             transition={{ duration: 0.45, ease: EASE }}
             className="absolute inset-x-0 top-3 flex justify-center px-3 md:top-4"
           >
-            <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-ink/10 bg-paper/70 p-1.5 shadow-[0_10px_40px_-14px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+            <div onMouseEnter={startPeek} className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-ink/10 bg-paper/70 p-1.5 shadow-[0_10px_40px_-14px_rgba(0,0,0,0.55)] backdrop-blur-xl">
               <a href={sectionHref("top")} aria-label={profile.name} className="grid size-10 place-items-center">
                 <LogoMark className="size-8 text-accent" />
               </a>

@@ -30,6 +30,7 @@ export const harborWeb: CaseStudy = {
     shots: [w("web-agent", "Ask Harbor — plan of action"), w("web-dashboard", "Dashboard"), w("web-readiness", "Retirement readiness")],
   },
   client: true,
+  aiConcept: true, // the portal flows shipped; "Ask Harbor" (the agentic layer) is a concept
   meta: [
     { label: "My role", value: ["Product designer", "AI interaction design", "UX research"] },
     { label: "Platform", value: ["Web (responsive)", "Companion mobile app"] },
@@ -236,6 +237,7 @@ export const harborApp: CaseStudy = {
     shots: [m("walkthrough", "Welcome"), m("wizard-1", "When would you retire?"), m("dashboard", "Home"), m("choose-plan", "Choose your plan"), m("readiness", "Readiness")],
   },
   client: true,
+  aiConcept: true, // wizard and dashboard are from the shipped design; the AI chat screen is a concept
   preview: {
     device: "phone",
     shots: [

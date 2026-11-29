@@ -10,9 +10,17 @@ export type Project = {
   media: string; // logical name under media/images (see content/images.ts)
   tint: string; // placeholder gradient while media is missing
   wip?: boolean;
+  /** No written case study yet: kept for the portfolio assistant, hidden from every list and route. */
+  draft?: boolean;
   /** Link somewhere other than /work/<slug> (e.g. the live design-system docs). */
   href?: string;
 };
+
+/** Projects that may be listed and routed (drafts are hidden until their case study exists). */
+export const isPublished = (p: Pick<Project, "draft">) => !p.draft;
+
+/** Case studies featured on the home page, in order. */
+export const homeFeatured = ["orion-support-system", "shareline-investor-app", "agentic-ai-participant-portal"];
 
 export const projectFilters: ("All" | ProjectFilter)[] = ["All", "AI", "Enterprise", "Mobile", "Web"];
 
@@ -98,6 +106,7 @@ export const projects: Project[] = [
     filters: ["AI", "Enterprise"],
     media: "projects/ir-ai-search.webp",
     tint: "linear-gradient(135deg,#a8d8ff,#bff0e0)",
+    draft: true,
   },
   {
     slug: "ai-design-canvas",
@@ -109,6 +118,7 @@ export const projects: Project[] = [
     media: "projects/ai-design-canvas.webp",
     tint: "linear-gradient(135deg,#bff0e0,#cdb8ff)",
     wip: true,
+    draft: true,
   },
   {
     slug: "feedback-portal",
@@ -119,6 +129,7 @@ export const projects: Project[] = [
     filters: ["Enterprise", "Web"],
     media: "projects/feedback-portal.webp",
     tint: "linear-gradient(135deg,#ffe3a8,#ffb6d9)",
+    draft: true,
   },
   {
     slug: "orion-support-system",

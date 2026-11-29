@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects as baseProjects } from "@/content/projects";
-import { caseStudies } from "@/content/case-studies";
+import { projects as baseProjects, isPublished } from "@/content/projects";
+import { caseStudies, caseLabel } from "@/content/case-studies";
 import { Media } from "@/components/ui/Placeholder";
 import { CaseHero } from "@/components/case-study/CaseHero";
 import { BlockView } from "@/components/case-study/Blocks";
@@ -18,19 +18,20 @@ import { localePath } from "@/i18n/config";
 export const instant = false;
 
 export function generateStaticParams() {
-  return baseProjects.map((p) => ({ slug: p.slug }));
+  return baseProjects.filter(isPublished).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { projects, profile } = await getDictionary();
-  const p = projects.find((x) => x.slug === slug);
+  const p = projects.find((x) => x.slug === slug && isPublished(x));
   return p ? { title: `${p.title} — ${profile.name}`, description: p.summary } : {};
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/[slug]">) {
   const { slug } = await params;
-  const { projects, ui, profile } = await getDictionary();
+  const { projects: all, ui, profile } = await getDictionary();
+  const projects = all.filter(isPublished);
   const locale = await getLocale();
   const home = localePath(locale);
   const i = projects.findIndex((x) => x.slug === slug);
@@ -146,7 +147,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         } as React.CSSProperties
       }
     >
-      <CaseHero study={study} title={p.title} summary={p.summary} conceptLabel={study.client ? t.client : t.concept} crumbs={crumbs} readLabel={t.chapters.read} next={{ label: t.nextCase.replace(/\.$/, ""), href: localePath(locale, next.href ?? `/work/${next.slug}`) }} />
+      <CaseHero study={study} title={p.title} summary={p.summary} conceptLabel={caseLabel(study, t)} crumbs={crumbs} readLabel={t.chapters.read} next={{ label: t.nextCase.replace(/\.$/, ""), href: localePath(locale, next.href ?? `/work/${next.slug}`) }} />
 
       {previewShots.length > 1 && (
         <section id="preview" aria-labelledby="preview-title" className="mt-28 scroll-mt-24 overflow-x-clip px-4 sm:mt-36 md:px-12">
