@@ -57,10 +57,19 @@ notes. Measured with Playwright before and after (1440 × 900 desktop, iPhone 13
 Open / not changed in this round:
 - Magnil still claims "+30% operational efficiency" — keep only if Arun can explain how it was measured.
 - The case-study "What success looks like" numbers are labelled as targets in small print; consider making that label more prominent.
-- Next.js printed a security advisory during the build — upgrade in a separate change.
 - The two résumé PDFs are unchanged (2 pages, no metrics); the résumé rewrite is a separate task.
 
-## 4. Next — content for the three hidden case studies (needs Arun's input)
+## 4. Security fix (round 7.1)
+
+| Item | Detail | Status |
+|---|---|---|
+| Cause | `next@16.4.3` is in the affected range (16.0.0–16.4.4) of 7 moderate advisories — `use cache` / root-param cache leaks and poisoning (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-rhh4-g77r-r9qj, GHSA-vvgp-ww4w-46vf), SVG bypass in image optimisation (GHSA-7qx7-33qx-rqx2), HttpOnly cookie exposure on Edge routes (GHSA-f3mh-rxg3-f5g2), cross-client response injection when self-hosting (GHSA-pc58-hwjq-p385). It also made `next dev` / `next build` stop once on start-up to print the warning. | — |
+| Fix | `next` and `eslint-config-next` 16.4.3 → **16.4.6** (patch release, pinned exactly); `npm audit fix` for a dev-only `minimatch` advisory (GHSA-g3hv-75wg-m249) pulled in by the lint tooling | ✅ |
+| Result | `npm audit`: **0 vulnerabilities** (production and dev); `package-lock.json` in sync, so `npm ci` works again | ✅ |
+| Checks | `tsc` ✅ · `eslint` 0 errors ✅ · `next build` first run, no warning ✅ · `next dev` starts and serves `/en`, `/about`, `/case-studies`, a case study, `/ta`, `/hi` with a clean browser console ✅ | ✅ |
+| Known dev-only note | `next/font` logs "Failed to find font override values for Atkinson Hyperlegible Next" (the optional readable font in the accessibility panel) — harmless, the font has `adjustFontFallback: false`; listed for the next round | open |
+
+## 5. Next — content for the three hidden case studies (needs Arun's input)
 
 Same structure as the published cases (hero → what success looks like → background → research → the design question
 → what I designed → validation → learnings), so they slot into `content/case-studies/` and drop `draft: true` when done.
